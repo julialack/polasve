@@ -27,15 +27,17 @@ export default function SafeImage({
   if (!imgSrc) return null
 
   return (
-    <Image
-      src={imgSrc || fallbackSrc}
-      alt={alt}
-      fill
-      sizes="100vw"
-      unoptimized
-      onError={handleError}
-      className={className}
-      {...props}
-    />
+    <div className="relative w-full h-full overflow-hidden">
+      <Image
+        src={imgSrc || fallbackSrc}
+        alt={alt}
+        fill
+        sizes="100vw"
+        unoptimized
+        onError={handleError}
+        className={className}
+        {...props}
+      />
+    </div>
   )
 }

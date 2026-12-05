@@ -7,6 +7,7 @@ import AdActions from '@/components/ads/AdActions'
 import HomeHero from '@/components/HomeHero'
 import AdImageGallery from '@/components/ads/AdImageGallery'
 import SafeImage from '@/components/ui/SafeImage'
+import UserAvatar from '@/components/ui/UserAvatar'
 import { capitalizeFirst } from '@/utils/capitalize'
 
 export default async function AnnonsDetaljPage({
@@ -125,22 +126,21 @@ export default async function AnnonsDetaljPage({
               <div className="lg:col-span-4 space-y-8 text-left">
 
                 {/* Seller Info & Verification Box */}
-                <div className="bg-zinc-50 border border-zinc-100 p-6 md:p-8 rounded-sm text-left shadow-sm">
+                <div className="bg-zinc-50 border border-zinc-100 p-4 sm:p-6 md:p-8 rounded-sm text-left shadow-sm">
                   <h4 className="text-[10px] font-black uppercase tracking-widest mb-6 text-[#003366] border-b border-zinc-200 pb-2">Om Säljaren</h4>
 
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-full bg-white border border-zinc-200 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
-                      {seller?.avatar_url ? (
-                        <SafeImage src={seller.avatar_url} alt="" className="w-full h-full object-cover" />
-                      ) : (
-                        <User size={24} className="text-zinc-300" />
-                      )}
-                    </div>
-                    <div>
+                    <UserAvatar
+                      avatarUrl={seller?.avatar_url}
+                      userId={ad.user_id}
+                      userName={seller?.full_name}
+                      size="lg"
+                    />
+                    <div className="min-w-0 flex-1">
                       <Link href={`/profil/${ad.user_id}`} className="hover:underline group">
-                        <p className="font-black text-[#003366] uppercase text-xs italic group-hover:text-[#a11a2d] transition-colors">{seller?.full_name || 'Anonym medlem'}</p>
+                        <p className="font-black text-[#003366] uppercase text-xs italic group-hover:text-[#a11a2d] transition-colors truncate">{seller?.full_name || 'Anonym medlem'}</p>
                       </Link>
-                      <p className="text-[9px] text-zinc-400 font-bold uppercase tracking-tighter">{seller?.city || 'Sverige'}</p>
+                      <p className="text-[9px] text-zinc-400 font-bold uppercase tracking-tighter truncate">{seller?.city || 'Sverige'}</p>
                     </div>
                   </div>
 

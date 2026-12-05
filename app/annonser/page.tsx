@@ -115,7 +115,7 @@ function AnnonserList() {
                     <div className="space-y-4">
                       {ads.filter(ad => ad.status !== 'finished').map((ad) => (
                         <Link href={`/annonser/${ad.id}`} key={ad.id} className="group bg-white p-3 sm:p-4 border border-zinc-100 rounded-sm shadow-sm hover:shadow-md transition-all flex flex-row gap-3 sm:gap-4 md:gap-6">
-                          <div className="w-20 h-20 md:w-40 md:h-32 bg-zinc-100 rounded-sm overflow-hidden flex-shrink-0">
+                          <div className="w-20 h-20 md:w-40 md:h-32 bg-zinc-100 rounded-sm overflow-hidden flex-shrink-0 relative">
                             <SafeImage
                               src={ad.image_url || ""}
                               alt={ad.title}

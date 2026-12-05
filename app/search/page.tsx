@@ -134,7 +134,7 @@ function SearchResultsContent() {
                 <div className="space-y-4">
                   {visibleAds.map((ad) => (
                     <Link href={`/annonser/${ad.id}`} key={ad.id} className={`group bg-white p-5 border rounded-sm shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row gap-6 items-center text-left ${ad.is_premium ? 'border-red-100 ring-1 ring-red-50' : 'border-zinc-200'}`}>
-                      <div className="w-full md:w-20 md:h-20 bg-zinc-100 flex-shrink-0 rounded-sm overflow-hidden border border-zinc-100 relative">
+                      <div className="w-full h-36 md:w-20 md:h-20 bg-zinc-100 flex-shrink-0 rounded-sm overflow-hidden border border-zinc-100 relative">
                         {ad.image_url ? (
                           <SafeImage src={ad.image_url} className="w-full h-full object-cover" alt="" />
                         ) : (

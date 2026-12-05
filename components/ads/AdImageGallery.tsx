@@ -69,7 +69,7 @@ export default function AdImageGallery({
       <div className="w-full bg-zinc-950 relative border-b border-zinc-200 select-none">
         {/* Main Image View */}
         <div
-          className="w-full h-[320px] sm:h-[420px] md:h-[520px] relative overflow-hidden flex items-center justify-center cursor-pointer group"
+          className="w-full h-[260px] sm:h-[400px] md:h-[520px] relative overflow-hidden flex items-center justify-center cursor-pointer group"
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
@@ -82,7 +82,7 @@ export default function AdImageGallery({
             fill
             sizes="100vw"
             unoptimized
-            className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 pointer-events-none transition-all duration-500"
+            className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-30 scale-110 pointer-events-none transition-all duration-500"
           />
 
           {/* Main Image */}
